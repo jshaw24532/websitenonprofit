@@ -22,12 +22,14 @@ export interface FormSubmitInput {
   details?: Record<string, string | undefined>;
 }
 
+const formsAdminInbox =
+  process.env.FORMS_ADMIN_INBOX || siteConfig.email;
 const consortiumInbox =
   process.env.CONSORTIUM_INBOX || siteConfig.consortiumEmail;
 const adminInbox: Record<FormType, string> = {
-  contact: siteConfig.email,
+  contact: formsAdminInbox,
   consortium: consortiumInbox,
-  volunteer: siteConfig.email,
+  volunteer: formsAdminInbox,
 };
 
 const formLabels: Record<FormType, string> = {
@@ -100,6 +102,7 @@ export async function submitForm(input: FormSubmitInput, request: Request) {
     to: input.email,
     subject: autoReply.subject,
     html: autoReply.html,
+    replyTo: siteConfig.email,
   });
 
   await sql`

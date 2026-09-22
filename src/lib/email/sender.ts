@@ -33,17 +33,25 @@ export async function sendEmail(options: {
   to: string;
   subject: string;
   html: string;
+  replyTo?: string;
   donationId?: number;
   emailType?: EmailType;
 }) {
   const from =
     process.env.SMTP_FROM || "info@on3rdoutreach.org";
+  const replyTo = options.replyTo || process.env.SMTP_REPLY_TO;
   const transport = getTransporter();
   let status = "logged";
 
   if (transport) {
     try {
-      await transport.sendMail({ from, to: options.to, subject: options.subject, html: options.html });
+      await transport.sendMail({
+        from,
+        to: options.to,
+        subject: options.subject,
+        html: options.html,
+        ...(replyTo ? { replyTo } : {}),
+      });
       status = "sent";
     } catch (err) {
       console.error("[email-error]", err);
