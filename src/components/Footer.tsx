@@ -117,7 +117,7 @@ export default function Footer() {
           </div>
           <div className="flex flex-col items-center gap-3 text-sm text-navy-400 sm:flex-row sm:gap-6">
             <p>
-              Developed by{" "}
+              Developed and managed by{" "}
               <a
                 href="https://softalyn.com"
                 target="_blank"
