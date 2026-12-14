@@ -15,7 +15,7 @@ export const siteConfig = {
   logoSubtitle: "Municipal Infrastructure Savings",
   email: "info@on3rdoutreach.org",
   consortiumEmail: "info@on3rdoutreach.org",
-  phone: "(872) 710-0657",
+  phone: "(469) 754-2201",
   address: "11057 South Fairfield Ave., Chicago, Illinois 60655",
 };
 

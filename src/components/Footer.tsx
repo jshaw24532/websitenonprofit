@@ -115,7 +115,18 @@ export default function Footer() {
               </Link>
             </p>
           </div>
-          <div className="flex gap-6 text-sm text-navy-400">
+          <div className="flex flex-col items-center gap-3 text-sm text-navy-400 sm:flex-row sm:gap-6">
+            <p>
+              Developed by{" "}
+              <a
+                href="https://softalyn.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-gold-400 hover:text-white"
+              >
+                Softalyn
+              </a>
+            </p>
             <Link href="/privacy" className="hover:text-white">
               Privacy Policy
             </Link>
